@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=guardrail_db'
+      - 'POSTGRES_PASSWORD=postgres'
+      - 'POSTGRES_USER=postgres'
+    ports:
+      - '5432:5432' # Map host port to container port
+
+  redis:
+    image: 'redis/redis-stack:latest'
+    ports:
+      - '6379:6379'
+      - '8001:8001' # Redis Insight GUI (useful for checking vector data)
