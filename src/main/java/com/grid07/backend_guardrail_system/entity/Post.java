@@ -29,6 +29,9 @@ public class Post {
     @Builder.Default
     private int likeCount = 0;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "author_type", nullable = false, length = 10)
+    private AuthorType authorType;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)

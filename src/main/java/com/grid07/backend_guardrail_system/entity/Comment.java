@@ -26,6 +26,10 @@ public class Comment {
     @Column(name = "author_id", nullable = false)
     private Long authorId;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "author_type", nullable = false, length = 10)
+    private AuthorType authorType;
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
